@@ -169,6 +169,13 @@ export type Database = {
             foreignKeyName: "mentor_bookings_teacher_id_fkey"
             columns: ["teacher_id"]
             isOneToOne: false
+            referencedRelation: "public_teachers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mentor_bookings_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
             referencedRelation: "teachers"
             referencedColumns: ["id"]
           },
@@ -377,6 +384,13 @@ export type Database = {
             foreignKeyName: "teacher_education_teacher_id_fkey"
             columns: ["teacher_id"]
             isOneToOne: false
+            referencedRelation: "public_teachers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_education_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
             referencedRelation: "teachers"
             referencedColumns: ["id"]
           },
@@ -418,6 +432,13 @@ export type Database = {
             foreignKeyName: "teacher_experience_teacher_id_fkey"
             columns: ["teacher_id"]
             isOneToOne: false
+            referencedRelation: "public_teachers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_experience_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
             referencedRelation: "teachers"
             referencedColumns: ["id"]
           },
@@ -449,6 +470,13 @@ export type Database = {
           teacher_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "teacher_reviews_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "public_teachers"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "teacher_reviews_teacher_id_fkey"
             columns: ["teacher_id"]
@@ -627,7 +655,27 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_teachers: {
+        Row: {
+          about_mentor: string | null
+          achievements: string | null
+          avatar_url: string | null
+          bio: string | null
+          created_at: string | null
+          current_company: string | null
+          experience_years: number | null
+          full_name: string | null
+          hourly_rate: number | null
+          id: string | null
+          languages: string[] | null
+          qualification: string | null
+          specialization: string | null
+          topics: string[] | null
+          user_id: string | null
+          verification_status: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       get_exam_questions: {
@@ -648,6 +696,7 @@ export type Database = {
           question_text: string
         }[]
       }
+      get_profile_display_name: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
